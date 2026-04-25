@@ -1,0 +1,30 @@
+<app-header></app-header>
+
+<div class="container mt-4">
+  <h3>Employee Details</h3>
+
+  <table class="table table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th *ngIf="user?.role === 'ADMIN'">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.role }}</td>
+
+        <td *ngIf="user?.role === 'ADMIN'">
+          <button class="btn btn-danger btn-sm" (click)="delete(emp.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
